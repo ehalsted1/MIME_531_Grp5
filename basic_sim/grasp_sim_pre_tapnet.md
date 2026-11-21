@@ -78,26 +78,13 @@ Every new terminal needs:
 ```bash
 conda deactivate
 source /opt/ros/humble/setup.bash
-cd ~/hri_sim
+cd ~/mime_531_basic_sim
 ```
 
 **Terminal 1: Gazebo**
 
 ```bash
-ign gazebo -r <WORLD_FILE>.sdf
-```
-
-**Terminal 2: Bridge the camera into ROS 2**
-
-```bash
-ros2 run ros_gz_bridge parameter_bridge \
-  /<CAMERA_TOPIC>@sensor_msgs/msg/Image@ignition.msgs.Image
-```
-
-**Terminal 3: Launch the vision node**
-
-```bash
-python3 vision.py
+ros2 launch ./sim.launch.py
 ```
 
 `vision.py` opens a window with three panels:
@@ -129,9 +116,8 @@ A successful call prints `data: true`.
 ### 4.1 Move the apple (red sphere)
 
 ```bash
-ign service -s /world/<WORLD_NAME>/set_pose \
-  --reqtype ignition.msgs.Pose --reptype ignition.msgs.Boolean --timeout 2000 \
-  --req 'name: "<SPHERE_MODEL>" position: {x: 0.6 y: 0.0 z: 0.4} orientation: {w: 1}'
+ign service -s /world/scene/set_pose   --reqtype ignition.msgs.Pose --reptype ignition.msgs.Boolean --timeout 300   --req 'name: "sphere", position: {x: 0, y: 0.2, z: 0.6}, orientation: {x: 0, y: 0, z: 0, w: 1}'
+
 ```
 
 ### 4.2 Move the stick (branch)

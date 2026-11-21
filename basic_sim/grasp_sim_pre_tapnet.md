@@ -171,15 +171,6 @@ The Gazebo GUI entity tree (left panel) also lists every model name exactly as i
 
 ---
 
-## 6. Troubleshooting
-
-| Symptom | Likely cause / fix |
-|---|---|
-| Gazebo window black or crashes at start | NVIDIA kernel/userspace version mismatch; reboot or reinstall driver |
-| `ros2` or `cv_bridge` import errors | Conda is active; run `conda deactivate` |
-| `set_pose` returns `data: false` | Wrong model name or world name; check Section 5 |
-| Vision window shows no image | Bridge not running or wrong camera topic; check `ros2 topic list` |
-| Sphere not detected | Retune HSV sliders; check lighting and that the sphere is in view |
 
 ---
 
